@@ -1,16 +1,27 @@
 import { products } from "./data/product";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 const Home = () => {
   const navigate = useNavigate();
   const categories = [
-    { name: "Điện thoại", icon: "📱" },
-    { name: "Laptop", icon: "💻" },
-    { name: "Thể thao", icon: "⚽" },
-    { name: "Thời trang", icon: "👗" },
-    { name: "Sắc đẹp", icon: "💄" },
-    { name: "Phụ kiện", icon: "🎧" },
+    { name: "Bàn phím", icon: "⌨️" },
+    { name: "Chuột", icon: "🖱️" },
+    { name: "Ổ cứng", icon: "💾" },
+    { name: "RAM", icon: "🧠" },
+    { name: "Webcam", icon: "📷" },
+    { name: "Microphone", icon: "🎙️" },
+    { name: "Lót chuột", icon: "🧩" },
+    { name: "Hub", icon: "🔌" },
   ];
+
+  const [selectedCategory, setSelectedCategory] = useState("");
+
+  const filteredProducts = selectedCategory
+    ? products.filter(
+        (p) => p.category.toLowerCase() === selectedCategory.toLowerCase()
+      )
+    : products;
 
   return (
     <main style={{ fontFamily: "Inter, sans-serif", background: "#f6f7fb" }}>
@@ -119,7 +130,14 @@ const Home = () => {
             <div
               key={i}
               style={{
-                background: "#fff",
+                background:
+                  selectedCategory.toLowerCase() === cat.name.toLowerCase()
+                    ? "linear-gradient(90deg,#ff2b2b,#b30f0f)"
+                    : "#fff",
+                color:
+                  selectedCategory.toLowerCase() === cat.name.toLowerCase()
+                    ? "#fff"
+                    : "inherit",
                 padding: "20px 10px",
                 borderRadius: 12,
                 textAlign: "center",
@@ -131,6 +149,10 @@ const Home = () => {
                 (e.currentTarget.style.transform = "scale(1.07)")
               }
               onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+              onClick={() => {
+                const key = cat.name.toLowerCase();
+                setSelectedCategory((prev) => (prev === key ? "" : key));
+              }}
             >
               <div style={{ fontSize: 40 }}>{cat.icon}</div>
               <p style={{ marginTop: 10, fontWeight: 600 }}>{cat.name}</p>
@@ -173,7 +195,7 @@ const Home = () => {
             margin: "0 auto",
           }}
         >
-          {products.map((p) => (
+          {filteredProducts.map((p) => (
             <div
               key={p.id}
               onClick={() => navigate(`/sanpham/${p.id}`)}

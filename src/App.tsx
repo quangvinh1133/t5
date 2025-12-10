@@ -26,6 +26,8 @@ import { CartProvider } from "./contexts/CartContext";
 //@ts-ignore
 import LoginPage from "./LoginPage";
 //@ts-ignore
+import SignupPage from "./SignupPage";
+//@ts-ignore
 import LogoutPage from "./LogoutPage";
 //@ts-ignore
 import ProtectedRoute from "./ProtectedRoute";
@@ -52,6 +54,7 @@ const App = () => {
             <Route path="detail/:id" element={<ProductDetail />} />
             <Route path="About" element={<About />} />
             <Route path="login" element={<LoginPage />} />
+            <Route path="signup" element={<SignupPage />} />
             <Route path="logout" element={<LogoutPage />} />
             {/* Thêm các route giỏ hàng */}
             <Route path="cart" element={<Cart />} /> {/* Giỏ hàng */}

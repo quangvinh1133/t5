@@ -18,21 +18,46 @@ const LoginPage = () => {
     }
     setLoading(true);
     try {
-      const { data: userData, error } = await supabase
+      // Query user by username. Removed `tbl_roles(role_name)` which
+      // caused 400 Bad Request when the relationship doesn't exist.
+      const { data: userDataArray, error } = await supabase
         .from("tbl_user")
-        .select(
-          `
-          id, username, password_hash, fullname, email,
-          tbl_roles(role_name)
-        `
-        )
-        .eq("username", username)
-        .single();
+        .select("id,username,password_hash,fullname,email")
+        .eq("username", username);
 
-      if (error || !userData) {
-        alert("❌ Tên đăng nhập không tồn tại!");
+      if (error) {
+        console.error("Supabase select error:", error);
+        alert("⚠️ Lỗi khi truy vấn dữ liệu người dùng. Xem console.");
         setLoading(false);
         return;
+      }
+
+      let userData = null;
+
+      if (!userDataArray || userDataArray.length === 0) {
+        // If no user matched the username, try matching an email (user may have entered their email)
+        const { data: emailMatch, error: emailError } = await supabase
+          .from("tbl_user")
+          .select("id,username,password_hash,fullname,email")
+          .eq("email", username);
+
+        if (emailError) {
+          console.error("Supabase email lookup error:", emailError);
+          alert("⚠️ Lỗi khi truy vấn dữ liệu người dùng. Xem console.");
+          setLoading(false);
+          return;
+        }
+
+        if (!emailMatch || emailMatch.length === 0) {
+          alert("❌ Tên đăng nhập không tồn tại!");
+          setLoading(false);
+          return;
+        }
+
+        userData = emailMatch[0];
+      } else {
+        // Use the first matched user (should be unique on username)
+        userData = userDataArray[0];
       }
 
       const sha256 = async (text) => {
@@ -111,7 +136,7 @@ const LoginPage = () => {
         </form>
 
         <p className="register-link">
-          Bạn chưa có tài khoản? <a href="#">Tạo tài khoản mới</a>
+          Bạn chưa có tài khoản? <a href="/signup">Tạo tài khoản mới</a>
         </p>
       </div>
     </div>
