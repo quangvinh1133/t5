@@ -1,0 +1,216 @@
+/* ===== DARK MODE THEME ===== */
+
+:root {
+  --bg-dark: #0f1117;
+  --bg-card: #1a1d24;
+  --bg-card-hover: #232833;
+  --text-light: #e8e8ea;
+  --text-dim: #a4a5ad;
+  --primary: #6c63ff;
+  --primary2: #a066ff;
+  --border-gray: rgba(255, 255, 255, 0.1);
+}
+
+/* Page Background */
+.about-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c0f14 0%, #1a1d24 100%);
+  color: var(--text-light);
+}
+
+/* Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, #6c63ff 0%, #a066ff 100%);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+/* Main Container */
+.about-main {
+  padding: 80px 20px;
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* About Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Cards */
+.about-card {
+  background: var(--bg-card);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  border-top: 4px solid var(--primary);
+  transition: 0.3s ease;
+}
+
+.about-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.vision-card {
+  border-top-color: var(--primary2);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  text-align: center;
+  color: var(--primary);
+}
+
+/* Card Text */
+.about-card h2 {
+  text-align: center;
+  color: var(--text-light);
+}
+
+.about-card p {
+  color: var(--text-dim);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Mission / Vision list */
+.mission-list li,
+.vision-list li {
+  color: var(--text-light);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+/* Contact Section */
+.contact-section {
+  margin-top: 80px;
+  padding: 60px;
+  background: linear-gradient(135deg, #6c63ff10, #a066ff10);
+  border-radius: 15px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: var(--text-light);
+}
+
+.contact-intro {
+  color: var(--text-dim);
+}
+
+.contact-item {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transition: 0.3s ease;
+}
+
+.contact-item:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.contact-link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.contact-address {
+  color: var(--text-dim);
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-light);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Values Section */
+.values-section h2 {
+  color: var(--text-light);
+}
+
+.value-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(108, 99, 255, 0.3);
+  transition: 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(108, 99, 255, 0.5);
+}
